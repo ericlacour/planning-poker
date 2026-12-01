@@ -1,6 +1,6 @@
 # Image du webservice, compatible OpenShift dès la V1 (AD-12).
 
-FROM eclipse-temurin:25.0.4.1_1-jdk-noble AS build
+FROM eclipse-temurin:25.0.5_8-jdk-noble AS build
 WORKDIR /build
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
@@ -8,7 +8,7 @@ RUN ./mvnw -q -B dependency:go-offline
 COPY src/ src/
 RUN ./mvnw -q -B -DskipTests package
 
-FROM eclipse-temurin:25.0.4.1_1-jre-noble
+FROM eclipse-temurin:25.0.5_8-jre-noble
 # UID arbitraire possible : l'application appartient au groupe 0, avec les droits du propriétaire.
 RUN useradd --uid 10001 --gid 0 --no-create-home --home-dir /app app
 WORKDIR /app

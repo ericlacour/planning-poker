@@ -21,16 +21,21 @@
   box-shadow: var(--elevation-panel);
 }
 
-/* En-tête du formulaire : bandeau bordeaux en dégradé, dos de carte et nom de l'outil en clair. */
+/* En-tête du formulaire : bandeau Page bordé de Blé, souligné du filet signature ; dos de carte et nom de l'outil
+   dans les mêmes couleurs que la barre du haut (Violine puis Point). */
 .entry-form-hero {
   display: flex;
   align-items: center;
   gap: var(--spacing-4);
   margin-bottom: var(--spacing-5);
-  padding: var(--spacing-4) var(--spacing-5);
-  border-radius: calc(var(--rounded-lg) - 6px);
-  background: linear-gradient(120deg, var(--brand) 0%, var(--brand-strong) 100%);
-  color: var(--brand-foreground);
+  padding: var(--spacing-4) var(--spacing-5) calc(var(--spacing-4) + 3px);
+  border: 1px solid var(--border);
+  border-radius: var(--rounded-md);
+  background:
+    var(--gradient-signature) bottom / 100% 3px no-repeat,
+    var(--background);
+  color: var(--heading);
+  overflow: hidden;
 }
 
 .entry-form-mark {
@@ -39,11 +44,6 @@
   height: 48px;
   border-radius: 8px;
   box-shadow: inset 0 0 0 3px var(--card-face);
-}
-
-/* Sur le bandeau bordeaux, le second mot reste clair : le rouge n'y aurait pas assez de contraste. */
-.entry-form-hero .brand-accent {
-  color: var(--card-back-pattern);
 }
 
 .entry-form h1 {
@@ -69,7 +69,7 @@
   padding: 0 var(--spacing-4);
   border: 1px solid var(--border);
   border-radius: var(--rounded-md);
-  background: var(--surface);
+  background: var(--field);
   color: var(--foreground);
   font-family: var(--typography-body-font-family);
   font-size: var(--typography-body-font-size);
@@ -83,6 +83,8 @@
   border-color: var(--primary);
   outline: 1px solid var(--primary);
   outline-offset: 0;
+  /* Halo Point de la charte OVIA autour du champ actif. */
+  box-shadow: 0 0 0 4px rgb(255 40 34 / 16%);
 }
 
 .field-error .input {
@@ -113,7 +115,7 @@
   margin-top: 1px;
 }
 
-/* Rôle : deux boutons segmentés ; l'option choisie est remplie en primary-soft, contour primary. */
+/* Rôle : deux boutons segmentés ; l'option choisie est pleine en Violine (brand). */
 .role-group {
   margin-top: var(--spacing-5);
 }
@@ -136,7 +138,7 @@
   cursor: pointer;
 }
 
-/* Boutons segmentés en pilule : extrémités arrondies, option choisie pleine en bordeaux. */
+/* Boutons segmentés en pilule : extrémités arrondies, option choisie pleine en Violine. */
 .role:first-child {
   border-radius: var(--rounded-full) 0 0 var(--rounded-full);
 }
@@ -309,7 +311,7 @@
 
   .entry-form-hero {
     margin-bottom: var(--spacing-4);
-    padding: var(--spacing-3) var(--spacing-4);
+    padding: var(--spacing-3) var(--spacing-4) calc(var(--spacing-3) + 3px);
   }
 
   .role-group,
@@ -356,9 +358,10 @@
     padding-bottom: var(--spacing-3);
   }
 
+  /* Bandeau au plus juste : la barre du haut de 68 px (charte OVIA) ne laisse que 532 px au formulaire. */
   .entry-form-hero {
-    margin-bottom: var(--spacing-3);
-    padding: var(--spacing-2) var(--spacing-4);
+    margin-bottom: var(--spacing-2);
+    padding: var(--spacing-1) var(--spacing-4) calc(var(--spacing-1) + 3px);
   }
 
   .deck-hint {

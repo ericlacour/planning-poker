@@ -8,8 +8,8 @@
  *   < 600 px  : barre du haut compacte, table de 3 places, barre d'action pleine largeur au-dessus du tiroir de la
  *               main (2 lignes de 5 cartes), qui se replie quand le tour est révélé ; résultat condensé au-dessus
  *               de la barre d'action.
- * Budget PC (1280 × 650, 13 participants) : 56 (barre du haut) + 16 + 2 × ~110 + 12 + 32 (table) + 12 + 72 (barre
- * d'action) + 12 + 146 (main) ≈ 580 px.
+ * Budget PC (1280 × 650, 13 participants) : 68 (barre du haut) + 16 + 2 × ~110 + 12 + 32 (table) + 12 + 72 (barre
+ * d'action) + 12 + 146 (main) ≈ 592 px.
  */
 
 app-root:has(app-session-page) {

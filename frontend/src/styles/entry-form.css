@@ -21,16 +21,32 @@
   box-shadow: var(--elevation-panel);
 }
 
+/* En-tête du formulaire : bandeau bordeaux en dégradé, dos de carte et nom de l'outil en clair. */
+.entry-form-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+  padding: var(--spacing-4) var(--spacing-5);
+  border-radius: calc(var(--rounded-lg) - 6px);
+  background: linear-gradient(120deg, var(--brand) 0%, var(--brand-strong) 100%);
+  color: var(--brand-foreground);
+}
+
 .entry-form-mark {
+  flex: none;
   width: 32px;
   height: 48px;
-  margin-bottom: var(--spacing-5);
   border-radius: 8px;
   box-shadow: inset 0 0 0 3px var(--card-face);
 }
 
+/* Sur le bandeau bordeaux, le second mot reste clair : le rouge n'y aurait pas assez de contraste. */
+.entry-form-hero .brand-accent {
+  color: var(--card-back-pattern);
+}
+
 .entry-form h1 {
-  margin-bottom: var(--spacing-6);
   font-family: var(--typography-display-font-family);
   font-size: var(--typography-display-font-size);
   font-weight: var(--typography-display-font-weight);
@@ -50,9 +66,9 @@
 .input {
   width: 100%;
   height: 48px;
-  padding: 0 var(--spacing-3);
+  padding: 0 var(--spacing-4);
   border: 1px solid var(--border);
-  border-radius: var(--rounded-sm);
+  border-radius: var(--rounded-md);
   background: var(--surface);
   color: var(--foreground);
   font-family: var(--typography-body-font-family);
@@ -120,19 +136,21 @@
   cursor: pointer;
 }
 
+/* Boutons segmentés en pilule : extrémités arrondies, option choisie pleine en bordeaux. */
 .role:first-child {
-  border-radius: var(--rounded-md) 0 0 var(--rounded-md);
+  border-radius: var(--rounded-full) 0 0 var(--rounded-full);
 }
 
 .role:last-child {
   margin-left: -1px;
-  border-radius: 0 var(--rounded-md) var(--rounded-md) 0;
+  border-radius: 0 var(--rounded-full) var(--rounded-full) 0;
 }
 
 .role[aria-checked='true'] {
   z-index: 1;
-  border-color: var(--primary);
-  background: var(--primary-soft);
+  border-color: var(--role-selected-border);
+  background: var(--brand);
+  color: var(--brand-foreground);
 }
 
 .role:focus-visible {
@@ -164,7 +182,7 @@
 .rules .role:first-child,
 .rules .role:last-child {
   margin-left: 0;
-  border-radius: var(--rounded-md);
+  border-radius: var(--rounded-full);
 }
 
 .deck-cards {
@@ -177,9 +195,9 @@
 .deck-chip {
   min-width: var(--spacing-touch-min);
   min-height: var(--spacing-touch-min);
-  padding: 0 var(--spacing-3);
+  padding: 0 var(--spacing-4);
   border: 1px solid var(--border);
-  border-radius: var(--rounded-md);
+  border-radius: var(--rounded-full);
   background: var(--surface);
   color: var(--foreground);
   font-family: var(--typography-label-font-family);
@@ -264,11 +282,11 @@
   }
 
   .rules .role:first-child {
-    border-radius: var(--rounded-md) 0 0 var(--rounded-md);
+    border-radius: var(--rounded-full) 0 0 var(--rounded-full);
   }
 
   .rules .role:last-child {
-    border-radius: 0 var(--rounded-md) var(--rounded-md) 0;
+    border-radius: 0 var(--rounded-full) var(--rounded-full) 0;
   }
 }
 
@@ -284,13 +302,14 @@
     padding-bottom: var(--spacing-5);
   }
 
-  /* Le dos de carte double déjà celui de la barre du haut. */
+  /* Le dos de carte double déjà celui de la barre du haut : le bandeau ne garde que le titre. */
   .entry-form-mark {
     display: none;
   }
 
-  .entry-form h1 {
+  .entry-form-hero {
     margin-bottom: var(--spacing-4);
+    padding: var(--spacing-3) var(--spacing-4);
   }
 
   .role-group,
@@ -337,8 +356,9 @@
     padding-bottom: var(--spacing-3);
   }
 
-  .entry-form h1 {
+  .entry-form-hero {
     margin-bottom: var(--spacing-3);
+    padding: var(--spacing-2) var(--spacing-4);
   }
 
   .deck-hint {

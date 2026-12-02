@@ -51,6 +51,9 @@ const TEXT = [
   ['warning', 'warning-soft'],
   ['danger', 'background'],
   ['danger', 'surface'],
+  // Bandeau du formulaire et option choisie des groupes segmentés.
+  ['brand-foreground', 'brand'],
+  ['brand-foreground', 'brand-strong'],
 ];
 const GRAPHIC = [
   ['primary', 'surface'],

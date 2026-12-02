@@ -11,8 +11,13 @@ body {
   height: 100%;
 }
 
+/* Fond crème, éclairé de deux halos roses très doux (haut à droite, bas à gauche). */
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 85% 0%, var(--glow) 0, transparent 38rem),
+    radial-gradient(circle at 0% 100%, var(--glow) 0, transparent 32rem),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--typography-body-font-family);
   font-size: var(--typography-body-font-size);
@@ -38,8 +43,8 @@ app-wake-screen {
 
 .btn {
   min-height: var(--spacing-touch-min);
-  padding: 0 20px;
-  border-radius: var(--rounded-md);
+  padding: 0 22px;
+  border-radius: var(--rounded-full);
   border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
@@ -47,21 +52,33 @@ app-wake-screen {
   gap: var(--spacing-2);
   font-family: var(--typography-label-font-family);
   font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
   line-height: var(--typography-label-line-height);
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
+/* Bouton principal : pilule rouge vif, portée par un halo de la même couleur. */
 .btn-primary {
   background: var(--primary);
   color: var(--primary-foreground);
+  box-shadow: var(--elevation-button-primary);
 }
 
+.btn-primary:not(:disabled):hover {
+  background: var(--primary-hover);
+}
+
+/* Bouton secondaire : pilule blanche au filet fin, texte bordeaux. */
 .btn-secondary {
   background: var(--surface);
   color: var(--foreground);
   border-color: var(--border);
+}
+
+.btn-secondary:not(:disabled):hover {
+  border-color: var(--primary);
 }
 
 /* Un bouton inactif passe à 40 % d'opacité (DESIGN.md, action-bar). */

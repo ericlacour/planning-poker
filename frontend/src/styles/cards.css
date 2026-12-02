@@ -147,8 +147,9 @@
 
 .hand-role .role[aria-pressed='true'] {
   z-index: 1;
-  border-color: var(--primary);
-  background: var(--primary-soft);
+  border-color: var(--role-selected-border);
+  background: var(--brand);
+  color: var(--brand-foreground);
 }
 
 .hand-role .role[aria-disabled='true'] {

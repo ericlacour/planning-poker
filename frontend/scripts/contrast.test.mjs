@@ -54,6 +54,11 @@ const TEXT = [
   // Bandeau du formulaire et option choisie des groupes segmentés.
   ['brand-foreground', 'brand'],
   ['brand-foreground', 'brand-strong'],
+  // Titres (Violine) et champs de saisie crème.
+  ['heading', 'background'],
+  ['heading', 'surface'],
+  ['foreground', 'field'],
+  ['danger', 'field'],
 ];
 const GRAPHIC = [
   ['primary', 'surface'],
@@ -62,6 +67,9 @@ const GRAPHIC = [
   ['card-ink', 'card-face'],
   ['presence-online', 'surface'],
   ['presence-offline', 'surface'],
+  // Point : second mot du nom de l'outil (logotype, en grand texte gras), dans la barre du haut et le formulaire.
+  ['accent', 'surface'],
+  ['accent', 'background'],
 ];
 
 const failures = (pairs, palette, min) =>

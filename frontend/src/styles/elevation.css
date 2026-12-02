@@ -5,16 +5,16 @@
  * Les `box-shadow: inset` qui dessinent la marge des dos de cartes ne sont pas des élévations et restent.
  */
 :root {
-  --elevation-panel: 0 2px 10px rgb(94 16 48 / 7%);
-  --elevation-menu: 0 8px 24px rgb(94 16 48 / 14%);
-  --elevation-card-selected: 0 10px 18px rgb(219 43 33 / 30%);
-  --elevation-dock: 0 -4px 16px rgb(94 16 48 / 10%);
-  --elevation-button-primary: 0 6px 16px rgb(219 43 33 / 28%);
+  /* Ombres toujours teintées Violine (charte OVIA). */
+  --elevation-panel: 0 4px 14px rgb(81 18 39 / 7%);
+  --elevation-menu: 0 16px 32px rgb(81 18 39 / 16%);
+  --elevation-card-selected: 0 10px 18px rgb(81 18 39 / 28%);
+  --elevation-dock: 0 -4px 14px rgb(81 18 39 / 10%);
+  --elevation-button-primary: 0 6px 16px rgb(81 18 39 / 28%);
   /* Ombre ajoutée à la marge `inset` d'un dos de carte : une liste d'ombres n'accepte pas `none`. */
-  --elevation-card-back: 0 2px 6px rgb(94 16 48 / 14%);
-  /* Halos roses du fond de page, et survol du bouton principal. */
-  --glow: rgb(240 120 140 / 14%);
-  --primary-hover: #C2241B;
+  --elevation-card-back: 0 2px 6px rgb(81 18 39 / 14%);
+  /* Survol du bouton principal : Cavalier → Violine. */
+  --primary-hover: #511227;
   /* Contour de l'option choisie d'un groupe segmenté : au moins 3:1 sur la surface. */
   --role-selected-border: var(--brand);
   --menu-background: var(--surface);
@@ -29,8 +29,7 @@
     --elevation-dock: none;
     --elevation-button-primary: none;
     --elevation-card-back: 0 0 transparent;
-    --glow: rgb(160 30 70 / 22%);
-    --primary-hover: #FF8B7F;
+    --primary-hover: #E3AAB8;
     --role-selected-border: var(--primary);
     --menu-background: var(--surface-muted);
     /* Contour en card-ink : contraste d'au moins 3:1 sur la face claire. */
@@ -45,8 +44,7 @@
   --elevation-dock: none;
   --elevation-button-primary: none;
   --elevation-card-back: 0 0 transparent;
-  --glow: rgb(160 30 70 / 22%);
-  --primary-hover: #FF8B7F;
+  --primary-hover: #E3AAB8;
   --role-selected-border: var(--primary);
   --menu-background: var(--surface-muted);
   --poker-card-selected-border: var(--card-ink);

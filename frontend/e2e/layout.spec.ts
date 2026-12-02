@@ -243,7 +243,7 @@ test.describe('PC 1280 × 650, 13 participants', () => {
     const seatCard = await box(page.locator('.seat-card').first());
     expect(seatCard.width).toBeCloseTo(44, 0);
     expect(seatCard.height).toBeCloseTo(66, 0);
-    expect((await box(page.locator('header.top-bar'))).height).toBeCloseTo(56, 0);
+    expect((await box(page.locator('header.top-bar'))).height).toBeCloseTo(68, 0);
     const bar = await box(actionBar(page));
     expect(bar.height).toBeGreaterThanOrEqual(64);
     expect(bar.height).toBeLessThanOrEqual(80);

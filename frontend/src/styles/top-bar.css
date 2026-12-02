@@ -1,28 +1,41 @@
 .top-bar {
-  height: 56px;
+  position: relative;
+  height: 68px;
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--spacing-5);
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  padding: 0 var(--spacing-5) 3px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
 }
 
+/* Filet signature de 3 px sous la barre (charte OVIA). */
+.top-bar::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--gradient-signature);
+}
+
+/* Nom de l'outil, comme le logo OVIA : premier mot en Violine (clair en thème sombre), second en Point. Mêmes
+   couleurs dans la barre du haut et dans le bandeau du formulaire d'entrée. Taille de grand texte gras (≥ 18,7 px)
+   pour que Point garde un contraste suffisant. */
 .brand {
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
-  font-size: var(--typography-title-font-size);
-  font-weight: 800;
+  color: var(--heading);
+  font-size: 20px;
+  font-weight: 700;
   line-height: var(--typography-title-line-height);
-  letter-spacing: -0.01em;
 }
 
-/* Second mot du nom en rouge de marque, sur le nom de la barre du haut comme sur le titre du formulaire. */
 .brand-accent {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .brand-mark {

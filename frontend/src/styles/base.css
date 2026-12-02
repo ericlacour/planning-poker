@@ -11,18 +11,27 @@ body {
   height: 100%;
 }
 
-/* Fond crème, éclairé de deux halos roses très doux (haut à droite, bas à gauche). */
+/* Dégradé signature de la charte OVIA (Violine → Cavalier → Point) : filet de la barre du haut et du bandeau
+   du formulaire d'entrée. */
+:root {
+  --gradient-signature: linear-gradient(90deg, var(--brand) 0%, var(--brand-strong) 70%, var(--accent) 100%);
+}
+
+/* Fond Page uni (charte OVIA). */
 body {
-  background:
-    radial-gradient(circle at 85% 0%, var(--glow) 0, transparent 38rem),
-    radial-gradient(circle at 0% 100%, var(--glow) 0, transparent 32rem),
-    var(--background);
-  background-attachment: fixed;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--typography-body-font-family);
   font-size: var(--typography-body-font-size);
   font-weight: var(--typography-body-font-weight);
   line-height: var(--typography-body-line-height);
+}
+
+/* Titres en Violine (heading) ; les titres d'erreur passent en danger (state-screen.css). */
+h1,
+h2,
+h3 {
+  color: var(--heading);
 }
 
 app-root {
@@ -59,7 +68,7 @@ app-wake-screen {
   transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
-/* Bouton principal : pilule rouge vif, portée par un halo de la même couleur. */
+/* Bouton principal : pilule Cavalier, ombre douce Violine ; Violine au survol. */
 .btn-primary {
   background: var(--primary);
   color: var(--primary-foreground);
@@ -70,7 +79,7 @@ app-wake-screen {
   background: var(--primary-hover);
 }
 
-/* Bouton secondaire : pilule blanche au filet fin, texte bordeaux. */
+/* Bouton secondaire : pilule blanche au filet Blé ; filet Cavalier au survol. */
 .btn-secondary {
   background: var(--surface);
   color: var(--foreground);

@@ -14,64 +14,70 @@
  */
 :root {
   color-scheme: light;
-  --background: #F6F4F0;
+  --background: #F7F2EA;
   --surface: #FFFFFF;
-  --surface-muted: #EFECE6;
-  --foreground: #1F2330;
-  --muted-foreground: #646B78;
-  --border: #E3DED5;
-  --primary: #CF3F4A;
-  --primary-foreground: #FFFFFF;
-  --primary-soft: #FDECEC;
-  --card-back: #E0646C;
-  --card-back-pattern: #F4B3B7;
+  --surface-muted: #F3E9DC;
+  --field: #FBF8F4;
+  --foreground: #000000;
+  --muted-foreground: #555555;
+  --heading: #511227;
+  --border: #E2D3BF;
+  --primary: #82072A;
+  --primary-foreground: #F3E9DC;
+  --primary-soft: #F8E1E8;
+  --accent: #FF2822;
+  --card-back: #82072A;
+  --card-back-pattern: #C8B39F;
   --card-face: #FFFFFF;
-  --card-ink: #CF3F4A;
-  --card-frame: #F2C4C7;
-  --success: #16754F;
-  --success-soft: #E3F4EC;
+  --card-ink: #82072A;
+  --card-frame: #C8B39F;
+  --success: #1F7A45;
+  --success-soft: #E4F4E7;
   --warning: #8A560C;
-  --warning-soft: #FBF0DC;
-  --danger: #8E2A1E;
-  --presence-online: #16754F;
-  --presence-offline: #7E8490;
-  --typography-display-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --typography-display-font-size: 28px;
+  --warning-soft: #FCF1DD;
+  --danger: #D1121B;
+  --presence-online: #1F7A45;
+  --presence-offline: #8A7A7F;
+  --brand: #511227;
+  --brand-strong: #82072A;
+  --brand-foreground: #FFFFFF;
+  --typography-display-font-family: Aptos, "Aptos Display", Arial, Helvetica, sans-serif;
+  --typography-display-font-size: 22px;
   --typography-display-font-weight: 700;
-  --typography-display-line-height: 1.2;
-  --typography-display-letter-spacing: -0.01em;
-  --typography-title-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --typography-display-line-height: 1.25;
+  --typography-display-letter-spacing: 0;
+  --typography-title-font-family: Aptos, "Aptos Display", Arial, Helvetica, sans-serif;
   --typography-title-font-size: 18px;
-  --typography-title-font-weight: 600;
+  --typography-title-font-weight: 700;
   --typography-title-line-height: 1.3;
-  --typography-body-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --typography-body-font-family: Aptos, "Aptos Display", Arial, Helvetica, sans-serif;
   --typography-body-font-size: 16px;
   --typography-body-font-weight: 400;
   --typography-body-line-height: 1.5;
-  --typography-label-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --typography-label-font-family: Aptos, "Aptos Display", Arial, Helvetica, sans-serif;
   --typography-label-font-size: 14px;
   --typography-label-font-weight: 500;
   --typography-label-line-height: 1.4;
-  --typography-card-value-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --typography-card-value-font-family: Aptos, "Aptos Display", Arial, Helvetica, sans-serif;
   --typography-card-value-font-size: 26px;
   --typography-card-value-font-weight: 700;
   --typography-card-value-line-height: 1;
-  --typography-card-corner-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --typography-card-corner-font-family: Aptos, "Aptos Display", Arial, Helvetica, sans-serif;
   --typography-card-corner-font-size: 12px;
   --typography-card-corner-font-weight: 700;
   --typography-card-corner-line-height: 1;
-  --typography-result-stat-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --typography-result-stat-font-family: Aptos, "Aptos Display", Arial, Helvetica, sans-serif;
   --typography-result-stat-font-size: 20px;
   --typography-result-stat-font-weight: 700;
   --typography-result-stat-line-height: 1.2;
-  --typography-result-value-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --typography-result-value-font-family: Aptos, "Aptos Display", Arial, Helvetica, sans-serif;
   --typography-result-value-font-size: 40px;
   --typography-result-value-font-weight: 700;
   --typography-result-value-line-height: 1;
-  --rounded-sm: 6px;
-  --rounded-md: 10px;
-  --rounded-lg: 16px;
-  --rounded-card: 12px;
+  --rounded-sm: 10px;
+  --rounded-md: 12px;
+  --rounded-lg: 14px;
+  --rounded-card: 10px;
   --rounded-full: 9999px;
   --spacing-1: 4px;
   --spacing-2: 8px;
@@ -94,53 +100,65 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --background: #14161D;
-    --surface: #1D2029;
-    --surface-muted: #262A35;
-    --foreground: #ECEDF0;
-    --muted-foreground: #9CA2AE;
-    --border: #2E3340;
-    --primary: #F28B8F;
-    --primary-foreground: #14161D;
-    --primary-soft: #3A2226;
-    --card-back: #C9505A;
-    --card-back-pattern: #E38A90;
-    --card-face: #F4F1EC;
-    --card-ink: #B8323D;
-    --card-frame: #E3B3B7;
-    --success: #42C58E;
-    --success-soft: #173A2C;
+    --background: #1A0A10;
+    --surface: #26111A;
+    --surface-muted: #331923;
+    --field: #1F0D15;
+    --foreground: #F7F2EA;
+    --muted-foreground: #C8B39F;
+    --heading: #F7F2EA;
+    --border: #4A2533;
+    --primary: #D08A9C;
+    --primary-foreground: #1A0A10;
+    --primary-soft: #3D1726;
+    --accent: #FF2822;
+    --card-back: #82072A;
+    --card-back-pattern: #C8B39F;
+    --card-face: #F7F2EA;
+    --card-ink: #82072A;
+    --card-frame: #C8B39F;
+    --success: #4CC27D;
+    --success-soft: #173A26;
     --warning: #E3A94B;
     --warning-soft: #3A2E17;
-    --danger: #F0A36A;
-    --presence-online: #42C58E;
-    --presence-offline: #7A8191;
+    --danger: #FF5A52;
+    --presence-online: #4CC27D;
+    --presence-offline: #8A7A7F;
+    --brand: #511227;
+    --brand-strong: #82072A;
+    --brand-foreground: #F7F2EA;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #14161D;
-  --surface: #1D2029;
-  --surface-muted: #262A35;
-  --foreground: #ECEDF0;
-  --muted-foreground: #9CA2AE;
-  --border: #2E3340;
-  --primary: #F28B8F;
-  --primary-foreground: #14161D;
-  --primary-soft: #3A2226;
-  --card-back: #C9505A;
-  --card-back-pattern: #E38A90;
-  --card-face: #F4F1EC;
-  --card-ink: #B8323D;
-  --card-frame: #E3B3B7;
-  --success: #42C58E;
-  --success-soft: #173A2C;
+  --background: #1A0A10;
+  --surface: #26111A;
+  --surface-muted: #331923;
+  --field: #1F0D15;
+  --foreground: #F7F2EA;
+  --muted-foreground: #C8B39F;
+  --heading: #F7F2EA;
+  --border: #4A2533;
+  --primary: #D08A9C;
+  --primary-foreground: #1A0A10;
+  --primary-soft: #3D1726;
+  --accent: #FF2822;
+  --card-back: #82072A;
+  --card-back-pattern: #C8B39F;
+  --card-face: #F7F2EA;
+  --card-ink: #82072A;
+  --card-frame: #C8B39F;
+  --success: #4CC27D;
+  --success-soft: #173A26;
   --warning: #E3A94B;
   --warning-soft: #3A2E17;
-  --danger: #F0A36A;
-  --presence-online: #42C58E;
-  --presence-offline: #7A8191;
+  --danger: #FF5A52;
+  --presence-online: #4CC27D;
+  --presence-offline: #8A7A7F;
+  --brand: #511227;
+  --brand-strong: #82072A;
+  --brand-foreground: #F7F2EA;
 }
 
 /* ---- styles/elevation.css ---- */
@@ -151,12 +169,18 @@
  * Les `box-shadow: inset` qui dessinent la marge des dos de cartes ne sont pas des élévations et restent.
  */
 :root {
-  --elevation-panel: 0 1px 3px rgb(31 35 48 / 6%);
-  --elevation-menu: 0 4px 12px rgb(31 35 48 / 12%);
-  --elevation-card-selected: 0 10px 18px rgb(207 63 74 / 30%);
-  --elevation-dock: 0 -4px 12px rgb(31 35 48 / 10%);
+  /* Ombres toujours teintées Violine (charte OVIA). */
+  --elevation-panel: 0 4px 14px rgb(81 18 39 / 7%);
+  --elevation-menu: 0 16px 32px rgb(81 18 39 / 16%);
+  --elevation-card-selected: 0 10px 18px rgb(81 18 39 / 28%);
+  --elevation-dock: 0 -4px 14px rgb(81 18 39 / 10%);
+  --elevation-button-primary: 0 6px 16px rgb(81 18 39 / 28%);
   /* Ombre ajoutée à la marge `inset` d'un dos de carte : une liste d'ombres n'accepte pas `none`. */
-  --elevation-card-back: 0 2px 6px rgb(31 35 48 / 12%);
+  --elevation-card-back: 0 2px 6px rgb(81 18 39 / 14%);
+  /* Survol du bouton principal : Cavalier → Violine. */
+  --primary-hover: #511227;
+  /* Contour de l'option choisie d'un groupe segmenté : au moins 3:1 sur la surface. */
+  --role-selected-border: var(--brand);
   --menu-background: var(--surface);
   --poker-card-selected-border: var(--primary);
 }
@@ -167,7 +191,10 @@
     --elevation-menu: none;
     --elevation-card-selected: none;
     --elevation-dock: none;
+    --elevation-button-primary: none;
     --elevation-card-back: 0 0 transparent;
+    --primary-hover: #E3AAB8;
+    --role-selected-border: var(--primary);
     --menu-background: var(--surface-muted);
     /* Contour en card-ink : contraste d'au moins 3:1 sur la face claire. */
     --poker-card-selected-border: var(--card-ink);
@@ -179,7 +206,10 @@
   --elevation-menu: none;
   --elevation-card-selected: none;
   --elevation-dock: none;
+  --elevation-button-primary: none;
   --elevation-card-back: 0 0 transparent;
+  --primary-hover: #E3AAB8;
+  --role-selected-border: var(--primary);
   --menu-background: var(--surface-muted);
   --poker-card-selected-border: var(--card-ink);
 }
@@ -198,6 +228,13 @@ body {
   height: 100%;
 }
 
+/* Dégradé signature de la charte OVIA (Violine → Cavalier → Point) : filet de la barre du haut et du bandeau
+   du formulaire d'entrée. */
+:root {
+  --gradient-signature: linear-gradient(90deg, var(--brand) 0%, var(--brand-strong) 70%, var(--accent) 100%);
+}
+
+/* Fond Page uni (charte OVIA). */
 body {
   background: var(--background);
   color: var(--foreground);
@@ -205,6 +242,13 @@ body {
   font-size: var(--typography-body-font-size);
   font-weight: var(--typography-body-font-weight);
   line-height: var(--typography-body-line-height);
+}
+
+/* Titres en Violine (heading) ; les titres d'erreur passent en danger (state-screen.css). */
+h1,
+h2,
+h3 {
+  color: var(--heading);
 }
 
 app-root {
@@ -225,8 +269,8 @@ app-wake-screen {
 
 .btn {
   min-height: var(--spacing-touch-min);
-  padding: 0 20px;
-  border-radius: var(--rounded-md);
+  padding: 0 22px;
+  border-radius: var(--rounded-full);
   border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
@@ -234,21 +278,33 @@ app-wake-screen {
   gap: var(--spacing-2);
   font-family: var(--typography-label-font-family);
   font-size: var(--typography-label-font-size);
-  font-weight: var(--typography-label-font-weight);
   line-height: var(--typography-label-line-height);
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
+/* Bouton principal : pilule Cavalier, ombre douce Violine ; Violine au survol. */
 .btn-primary {
   background: var(--primary);
   color: var(--primary-foreground);
+  box-shadow: var(--elevation-button-primary);
 }
 
+.btn-primary:not(:disabled):hover {
+  background: var(--primary-hover);
+}
+
+/* Bouton secondaire : pilule blanche au filet Blé ; filet Cavalier au survol. */
 .btn-secondary {
   background: var(--surface);
   color: var(--foreground);
   border-color: var(--border);
+}
+
+.btn-secondary:not(:disabled):hover {
+  border-color: var(--primary);
 }
 
 /* Un bouton inactif passe à 40 % d'opacité (DESIGN.md, action-bar). */
@@ -286,23 +342,43 @@ app-wake-screen {
 
 /* ---- styles/top-bar.css ---- */
 .top-bar {
-  height: 56px;
+  position: relative;
+  height: 68px;
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--spacing-5);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  padding: 0 var(--spacing-5) 3px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(12px);
 }
 
+/* Filet signature de 3 px sous la barre (charte OVIA). */
+.top-bar::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--gradient-signature);
+}
+
+/* Nom de l'outil, comme le logo OVIA : premier mot en Violine (clair en thème sombre), second en Point. Mêmes
+   couleurs dans la barre du haut et dans le bandeau du formulaire d'entrée. Taille de grand texte gras (≥ 18,7 px)
+   pour que Point garde un contraste suffisant. */
 .brand {
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
-  font-size: var(--typography-title-font-size);
-  font-weight: var(--typography-title-font-weight);
+  color: var(--heading);
+  font-size: 20px;
+  font-weight: 700;
   line-height: var(--typography-title-line-height);
+}
+
+.brand-accent {
+  color: var(--accent);
 }
 
 .brand-mark {
@@ -350,6 +426,7 @@ app-wake-screen {
   border: 1px solid var(--border);
   border-radius: var(--rounded-md);
   box-shadow: var(--elevation-menu);
+  overflow: hidden;
 }
 
 .participant-menu-item {
@@ -501,16 +578,32 @@ app-wake-screen {
   box-shadow: var(--elevation-panel);
 }
 
+/* En-tête du formulaire : bandeau Page bordé de Blé, souligné du filet signature ; dos de carte et nom de l'outil
+   dans les mêmes couleurs que la barre du haut (Violine puis Point). */
+.entry-form-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+  padding: var(--spacing-4) var(--spacing-5) calc(var(--spacing-4) + 3px);
+  border: 1px solid var(--border);
+  border-radius: var(--rounded-md);
+  background:
+    var(--gradient-signature) bottom / 100% 3px no-repeat,
+    var(--background);
+  color: var(--heading);
+  overflow: hidden;
+}
+
 .entry-form-mark {
+  flex: none;
   width: 32px;
   height: 48px;
-  margin-bottom: var(--spacing-5);
   border-radius: 8px;
   box-shadow: inset 0 0 0 3px var(--card-face);
 }
 
 .entry-form h1 {
-  margin-bottom: var(--spacing-6);
   font-family: var(--typography-display-font-family);
   font-size: var(--typography-display-font-size);
   font-weight: var(--typography-display-font-weight);
@@ -530,10 +623,10 @@ app-wake-screen {
 .input {
   width: 100%;
   height: 48px;
-  padding: 0 var(--spacing-3);
+  padding: 0 var(--spacing-4);
   border: 1px solid var(--border);
-  border-radius: var(--rounded-sm);
-  background: var(--surface);
+  border-radius: var(--rounded-md);
+  background: var(--field);
   color: var(--foreground);
   font-family: var(--typography-body-font-family);
   font-size: var(--typography-body-font-size);
@@ -547,6 +640,8 @@ app-wake-screen {
   border-color: var(--primary);
   outline: 1px solid var(--primary);
   outline-offset: 0;
+  /* Halo Point de la charte OVIA autour du champ actif. */
+  box-shadow: 0 0 0 4px rgb(255 40 34 / 16%);
 }
 
 .field-error .input {
@@ -577,7 +672,7 @@ app-wake-screen {
   margin-top: 1px;
 }
 
-/* Rôle : deux boutons segmentés ; l'option choisie est remplie en primary-soft, contour primary. */
+/* Rôle : deux boutons segmentés ; l'option choisie est pleine en Violine (brand). */
 .role-group {
   margin-top: var(--spacing-5);
 }
@@ -600,19 +695,21 @@ app-wake-screen {
   cursor: pointer;
 }
 
+/* Boutons segmentés en pilule : extrémités arrondies, option choisie pleine en Violine. */
 .role:first-child {
-  border-radius: var(--rounded-md) 0 0 var(--rounded-md);
+  border-radius: var(--rounded-full) 0 0 var(--rounded-full);
 }
 
 .role:last-child {
   margin-left: -1px;
-  border-radius: 0 var(--rounded-md) var(--rounded-md) 0;
+  border-radius: 0 var(--rounded-full) var(--rounded-full) 0;
 }
 
 .role[aria-checked='true'] {
   z-index: 1;
-  border-color: var(--primary);
-  background: var(--primary-soft);
+  border-color: var(--role-selected-border);
+  background: var(--brand);
+  color: var(--brand-foreground);
 }
 
 .role:focus-visible {
@@ -628,6 +725,25 @@ app-wake-screen {
   margin-top: var(--spacing-5);
 }
 
+/* Règle de proposition (création) : mêmes boutons radio que le rôle ; sur téléphone, deux par rangée pour que les
+   libellés tiennent. */
+.rule-group {
+  margin-top: var(--spacing-5);
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-2);
+}
+
+.rules .role,
+.rules .role:first-child,
+.rules .role:last-child {
+  margin-left: 0;
+  border-radius: var(--rounded-full);
+}
+
 .deck-cards {
   display: flex;
   flex-wrap: wrap;
@@ -640,7 +756,7 @@ app-wake-screen {
   min-height: var(--spacing-touch-min);
   padding: 0 var(--spacing-3);
   border: 1px solid var(--border);
-  border-radius: var(--rounded-md);
+  border-radius: var(--rounded-full);
   background: var(--surface);
   color: var(--foreground);
   font-family: var(--typography-label-font-family);
@@ -709,6 +825,28 @@ app-wake-screen {
   .entry-form {
     width: var(--spacing-panel-entry-pc);
   }
+
+  /* Les quatre règles de proposition tiennent sur une rangée, en boutons segmentés comme le rôle. */
+  .rules {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .rules .role {
+    border-radius: 0;
+  }
+
+  .rules .role + .role {
+    margin-left: -1px;
+  }
+
+  .rules .role:first-child {
+    border-radius: var(--rounded-full) 0 0 var(--rounded-full);
+  }
+
+  .rules .role:last-child {
+    border-radius: 0 var(--rounded-full) var(--rounded-full) 0;
+  }
 }
 
 @media (min-width: 600px) and (max-height: 800px) {
@@ -723,22 +861,72 @@ app-wake-screen {
     padding-bottom: var(--spacing-5);
   }
 
-  /* Le dos de carte double déjà celui de la barre du haut. */
+  /* Le dos de carte double déjà celui de la barre du haut : le bandeau ne garde que le titre. */
   .entry-form-mark {
     display: none;
   }
 
-  .entry-form h1 {
+  .entry-form-hero {
     margin-bottom: var(--spacing-4);
+    padding: var(--spacing-3) var(--spacing-4) calc(var(--spacing-3) + 3px);
   }
 
   .role-group,
-  .deck-group {
+  .deck-group,
+  .rule-group {
     margin-top: var(--spacing-4);
   }
 
   .entry-form-submit {
     margin-top: var(--spacing-4);
+  }
+}
+
+/*
+ * PC bas (1280 × 600) : chaque groupe de boutons radio pose son libellé à gauche de ses boutons, pour que la
+ * proposition d'estimation et son explication tiennent sans défiler. Les cartes du jeu et leur consigne gardent toute la largeur.
+ */
+@media (min-width: 700px) and (max-height: 800px) {
+  .role-group,
+  .deck-group,
+  .rule-group {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--spacing-3);
+    margin-top: var(--spacing-3);
+  }
+
+  .role-group > .field-label,
+  .deck-group > .field-label,
+  .rule-group > .field-label {
+    margin-bottom: 0;
+  }
+
+  .deck-group > .deck-cards,
+  .deck-group > .deck-hint,
+  .rule-group > .rule-hint {
+    grid-column: 1 / -1;
+  }
+
+  /* Marges resserrées : l'explication de la règle tient aussi, message d'erreur compris. */
+  .entry-form {
+    padding-top: var(--spacing-3);
+    padding-bottom: var(--spacing-3);
+  }
+
+  /* Bandeau au plus juste : la barre du haut de 68 px (charte OVIA) ne laisse que 532 px au formulaire. */
+  .entry-form-hero {
+    margin-bottom: var(--spacing-2);
+    padding: var(--spacing-1) var(--spacing-4) calc(var(--spacing-1) + 3px);
+  }
+
+  .deck-hint {
+    margin-top: var(--spacing-1);
+  }
+
+  .entry-form-submit {
+    margin-top: var(--spacing-3);
   }
 }
 
@@ -1069,6 +1257,11 @@ app-wake-screen {
   line-height: var(--typography-card-corner-line-height);
 }
 
+/* Index dessiné, pas écrit : il ne compte pas dans le texte visible de la carte (voir CardFaceComponent). */
+.card-index::after {
+  content: attr(data-text);
+}
+
 .card-index-top {
   top: 5px;
   left: 5px;
@@ -1165,8 +1358,9 @@ app-wake-screen {
 
 .hand-role .role[aria-pressed='true'] {
   z-index: 1;
-  border-color: var(--primary);
-  background: var(--primary-soft);
+  border-color: var(--role-selected-border);
+  background: var(--brand);
+  color: var(--brand-foreground);
 }
 
 .hand-role .role[aria-disabled='true'] {
@@ -1290,6 +1484,23 @@ app-wake-screen {
   line-height: 1.1;
 }
 
+/* Proposition d'estimation : une suggestion du webservice, séparée des chiffres par un filet. */
+.result-proposal {
+  padding-left: var(--spacing-6);
+  border-left: 1px solid var(--border);
+}
+
+/* Écart trop grand (quelle que soit la règle) : sur sa propre ligne, sous les chiffres. */
+.result-spread {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--warning);
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  line-height: var(--typography-label-line-height);
+}
+
 .result-count {
   color: var(--muted-foreground);
   font-family: var(--typography-label-font-family);
@@ -1333,8 +1544,8 @@ app-wake-screen {
  *   < 600 px  : barre du haut compacte, table de 3 places, barre d'action pleine largeur au-dessus du tiroir de la
  *               main (2 lignes de 5 cartes), qui se replie quand le tour est révélé ; résultat condensé au-dessus
  *               de la barre d'action.
- * Budget PC (1280 × 650, 13 participants) : 56 (barre du haut) + 16 + 2 × ~110 + 12 + 32 (table) + 12 + 72 (barre
- * d'action) + 12 + 146 (main) ≈ 580 px.
+ * Budget PC (1280 × 650, 13 participants) : 68 (barre du haut) + 16 + 2 × ~110 + 12 + 32 (table) + 12 + 72 (barre
+ * d'action) + 12 + 146 (main) ≈ 592 px.
  */
 
 app-root:has(app-session-page) {
@@ -1610,6 +1821,16 @@ app-action-bar,
   font-size: var(--typography-result-stat-font-size);
   font-weight: var(--typography-result-stat-font-weight);
   line-height: var(--typography-result-stat-line-height);
+}
+
+/* Écart trop grand : sous la ligne condensée, le texte peut passer sur plusieurs lignes. */
+.result-line-spread {
+  margin: var(--spacing-1) 0 0;
+  color: var(--warning);
+  font-family: var(--typography-label-font-family);
+  font-size: var(--typography-label-font-size);
+  font-weight: var(--typography-label-font-weight);
+  line-height: var(--typography-label-line-height);
 }
 
 .result-line .result-none {

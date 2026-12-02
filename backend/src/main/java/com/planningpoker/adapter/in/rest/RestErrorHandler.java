@@ -13,8 +13,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 import com.planningpoker.application.SessionLimitReachedException;
 import com.planningpoker.application.SessionNotFoundException;
@@ -36,53 +39,54 @@ public class RestErrorHandler extends ResponseEntityExceptionHandler {
     static final URI ABOUT_BLANK = URI.create("about:blank");
 
     @ExceptionHandler(InvalidPseudoException.class)
-    ProblemDetail invalidPseudo() {
-        ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Invalid pseudo.");
+    ProblemDetail invalidPseudo(HttpServletRequest request) {
+        ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Invalid pseudo.", request);
         problem.setProperty(CODE, "INVALID_PSEUDO");
         return problem;
     }
 
     @ExceptionHandler(InvalidDeckException.class)
-    ProblemDetail invalidDeck() {
-        ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Invalid deck.");
+    ProblemDetail invalidDeck(HttpServletRequest request) {
+        ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Invalid deck.", request);
         problem.setProperty(CODE, "INVALID_DECK");
         return problem;
     }
 
     @ExceptionHandler(SessionNotFoundException.class)
-    ProblemDetail sessionNotFound(SessionNotFoundException e) {
-        ProblemDetail problem = problem(HttpStatus.NOT_FOUND, e.getMessage());
+    ProblemDetail sessionNotFound(SessionNotFoundException e, HttpServletRequest request) {
+        ProblemDetail problem = problem(HttpStatus.NOT_FOUND, e.getMessage(), request);
         problem.setProperty(CODE, "SESSION_NOT_FOUND");
         return problem;
     }
 
     @ExceptionHandler(PseudoTakenException.class)
-    ProblemDetail pseudoTaken(PseudoTakenException e) {
-        ProblemDetail problem = problem(HttpStatus.CONFLICT, e.getMessage());
+    ProblemDetail pseudoTaken(PseudoTakenException e, HttpServletRequest request) {
+        ProblemDetail problem = problem(HttpStatus.CONFLICT, e.getMessage(), request);
         problem.setProperty(CODE, "PSEUDO_TAKEN");
         return problem;
     }
 
     @ExceptionHandler(SessionFullException.class)
-    ProblemDetail sessionFull(SessionFullException e) {
-        ProblemDetail problem = problem(HttpStatus.CONFLICT, e.getMessage());
+    ProblemDetail sessionFull(SessionFullException e, HttpServletRequest request) {
+        ProblemDetail problem = problem(HttpStatus.CONFLICT, e.getMessage(), request);
         problem.setProperty(CODE, "SESSION_FULL");
         return problem;
     }
 
     @ExceptionHandler(SessionLimitReachedException.class)
-    ProblemDetail sessionLimitReached(SessionLimitReachedException e) {
-        ProblemDetail problem = problem(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage());
+    ProblemDetail sessionLimitReached(SessionLimitReachedException e, HttpServletRequest request) {
+        ProblemDetail problem = problem(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage(), request);
         problem.setProperty(CODE, "SESSION_LIMIT_REACHED");
         return problem;
     }
 
     /** {@code Retry-After} : secondes entières avant que la plus ancienne création sorte de la fenêtre. */
     @ExceptionHandler(TooManyCreationsException.class)
-    ResponseEntity<ProblemDetail> tooManyCreations(TooManyCreationsException e) {
+    ResponseEntity<ProblemDetail> tooManyCreations(TooManyCreationsException e,
+            HttpServletRequest request) {
         // Une ligne par refus, sans IP ni autre détail identifiant.
         LOG.info("Session creation refused: too many creations from one client");
-        ProblemDetail problem = problem(HttpStatus.TOO_MANY_REQUESTS, e.getMessage());
+        ProblemDetail problem = problem(HttpStatus.TOO_MANY_REQUESTS, e.getMessage(), request);
         problem.setProperty(CODE, "TOO_MANY_REQUESTS");
         return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
                 .header(HttpHeaders.RETRY_AFTER, Long.toString(e.retryAfterSeconds()))
@@ -90,8 +94,8 @@ public class RestErrorHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(MalformedRequestException.class)
-    ProblemDetail malformed(MalformedRequestException e) {
-        return problem(HttpStatus.BAD_REQUEST, e.getMessage());
+    ProblemDetail malformed(MalformedRequestException e, HttpServletRequest request) {
+        return problem(HttpStatus.BAD_REQUEST, e.getMessage(), request);
     }
 
     /** Corps illisible : même détail que {@code problem/bad-request-malformed-body.json}. */
@@ -102,12 +106,20 @@ public class RestErrorHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, problem, headers, status, request);
     }
 
-    /** Spring 7 omet {@code type} quand il vaut {@code about:blank} ; le contrat l'exige. */
+    /**
+     * Spring 7 omet {@code type} quand il vaut {@code about:blank}, et depuis 7.1 ne renseigne plus {@code instance} ;
+     * le contrat exige les deux.
+     */
     @Override
     protected ResponseEntity<Object> createResponseEntity(@Nullable Object body, HttpHeaders headers,
             HttpStatusCode statusCode, WebRequest request) {
-        if (body instanceof ProblemDetail problem && problem.getType() == null) {
-            problem.setType(ABOUT_BLANK);
+        if (body instanceof ProblemDetail problem) {
+            if (problem.getType() == null) {
+                problem.setType(ABOUT_BLANK);
+            }
+            if (problem.getInstance() == null && request instanceof ServletWebRequest servlet) {
+                problem.setInstance(URI.create(servlet.getRequest().getRequestURI()));
+            }
         }
         return super.createResponseEntity(body, headers, statusCode, request);
     }
@@ -115,6 +127,12 @@ public class RestErrorHandler extends ResponseEntityExceptionHandler {
     private static ProblemDetail problem(HttpStatus status, String detail) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
         problem.setType(ABOUT_BLANK);
+        return problem;
+    }
+
+    private static ProblemDetail problem(HttpStatus status, String detail, HttpServletRequest request) {
+        ProblemDetail problem = problem(status, detail);
+        problem.setInstance(URI.create(request.getRequestURI()));
         return problem;
     }
 }

@@ -81,7 +81,7 @@ typography:
   label:
     fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
     fontSize: 14px
-    fontWeight: '600'
+    fontWeight: '500'
     lineHeight: '1.4'
   card-value:
     fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'

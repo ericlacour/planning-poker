@@ -195,7 +195,7 @@
 .deck-chip {
   min-width: var(--spacing-touch-min);
   min-height: var(--spacing-touch-min);
-  padding: 0 var(--spacing-4);
+  padding: 0 var(--spacing-3);
   border: 1px solid var(--border);
   border-radius: var(--rounded-full);
   background: var(--surface);

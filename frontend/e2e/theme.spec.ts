@@ -13,10 +13,10 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type',
 };
 /** background de tokens.css, en clair et en sombre. */
-const LIGHT_BACKGROUND = 'rgb(246, 244, 240)';
-const DARK_BACKGROUND = 'rgb(20, 22, 29)';
+const LIGHT_BACKGROUND = 'rgb(250, 245, 241)';
+const DARK_BACKGROUND = 'rgb(24, 12, 18)';
 /** card-ink sombre : contour de la carte choisie. */
-const DARK_CARD_INK = 'rgb(184, 50, 61)';
+const DARK_CARD_INK = 'rgb(184, 38, 30)';
 
 /** Webservice simulé : éveillé, session existante ; jeton rangé une seule fois (il survit au rechargement). */
 async function openSession(page: Page) {
@@ -78,7 +78,7 @@ test('choisir son thème : sombre automatique sans ombre, puis « Clair » forc�
   await expect(page.locator('.participant-menu-list')).toHaveCSS('box-shadow', 'none');
   await expect(page.locator('.participant-menu-list')).toHaveCSS(
     'background-color',
-    'rgb(38, 42, 53)',
+    'rgb(45, 27, 36)',
   );
   await expect(menu.getByRole('menuitemradio', { name: 'Automatique' })).toHaveAttribute(
     'aria-checked',

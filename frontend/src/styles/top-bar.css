@@ -5,7 +5,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--spacing-5);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -14,8 +15,14 @@
   align-items: center;
   gap: var(--spacing-2);
   font-size: var(--typography-title-font-size);
-  font-weight: var(--typography-title-font-weight);
+  font-weight: 800;
   line-height: var(--typography-title-line-height);
+  letter-spacing: -0.01em;
+}
+
+/* Second mot du nom en rouge de marque, sur le nom de la barre du haut comme sur le titre du formulaire. */
+.brand-accent {
+  color: var(--primary);
 }
 
 .brand-mark {
@@ -63,6 +70,7 @@
   border: 1px solid var(--border);
   border-radius: var(--rounded-md);
   box-shadow: var(--elevation-menu);
+  overflow: hidden;
 }
 
 .participant-menu-item {

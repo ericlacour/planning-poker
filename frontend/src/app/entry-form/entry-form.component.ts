@@ -47,8 +47,10 @@ const ESTIMATION_RULES: readonly { readonly value: EstimationRule; readonly labe
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form class="entry-form" novalidate (submit)="onSubmit($event)">
-      <div class="entry-form-mark card-back" aria-hidden="true"></div>
-      <h1>Planning Poker</h1>
+      <div class="entry-form-hero">
+        <div class="entry-form-mark card-back" aria-hidden="true"></div>
+        <h1>Planning <span class="brand-accent">Poker</span></h1>
+      </div>
 
       @if (notice(); as message) {
         <p class="entry-notice" role="status">{{ message }}</p>

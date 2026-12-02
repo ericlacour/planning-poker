@@ -15,7 +15,7 @@ import { WakeScreenComponent } from './wake/wake-screen.component';
   template: `
     <header class="top-bar">
       <div class="brand">
-        <span class="brand-mark card-back" aria-hidden="true"></span><span class="brand-name">Planning Poker</span>
+        <span class="brand-mark card-back" aria-hidden="true"></span><span class="brand-name">Planning <span class="brand-accent">Poker</span></span>
       </div>
       @if (topBar.shareUrl(); as url) {
         <div class="top-actions">
